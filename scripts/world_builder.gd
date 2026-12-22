@@ -1,7 +1,7 @@
 extends RefCounted
 class_name WorldBuilder
 
-const HEAP_FULL_100K_VISUAL := true
+const HEAP_FULL_100K_VISUAL := false
 const HEAP_SHELL_PREVIEW := 4500
 
 static func load_tex(path: String) -> Texture2D:
