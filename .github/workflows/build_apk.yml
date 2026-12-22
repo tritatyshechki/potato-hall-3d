@@ -37,10 +37,10 @@ jobs:
         run: |
           mkdir -p /tmp/godot_bin
           mkdir -p ~/.local/share/godot/export_templates/${{ env.GODOT_DIR_NAME }}
-          wget -q --show-progress=false "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip" -O /tmp/godot.zip
+          wget -q --show-progress=off "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip" -O /tmp/godot.zip
           unzip -q /tmp/godot.zip -d /tmp/godot_bin
           chmod +x /tmp/godot_bin/Godot_v${GODOT_VERSION}_linux.x86_64
-          wget -q --show-progress=false "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_export_templates.tpz" -O /tmp/templates.tpz
+          wget -q --show-progress=off "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_export_templates.tpz" -O /tmp/templates.tpz
           unzip -q /tmp/templates.tpz -d /tmp/tpl_extract
           mv /tmp/tpl_extract/templates/* ~/.local/share/godot/export_templates/${{ env.GODOT_DIR_NAME }}/
           rm -rf /tmp/godot.zip /tmp/templates.tpz /tmp/tpl_extract
@@ -82,3 +82,4 @@ jobs:
           name: potato_hall_apk
           path: build/potato_hall.apk
           retention-days: 30
+          
