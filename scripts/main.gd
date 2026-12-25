@@ -465,7 +465,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			if event.index == joy_finger:
 				_update_joystick(event.position)
 			elif event.index == look_finger:
-				var d := event.position - look_last
+				var d: Vector2 = event.position - look_last
 				look_last = event.position
 				cam_yaw -= d.x * 0.0052 * sens
 				cam_pitch = clampf(cam_pitch - d.y * 0.0044 * sens, -1.18, 1.18)
@@ -473,7 +473,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			if event.index == peel_finger:
 				peel_ctrl.peel_at_screen(cam, event.position, boost_timer > 0.0)
 			elif event.index == rot_finger:
-				var d := event.position - rot_last
+				var d: Vector2 = event.position - rot_last
 				rot_last = event.position
 				peel_ctrl.rotate_potato(d.x, d.y)
 
@@ -491,7 +491,7 @@ func _unhandled_input(event: InputEvent) -> void:
 					mouse_last = event.position
 	elif event is InputEventMouseMotion and not DisplayServer.is_touchscreen_available():
 		if mode == Mode.WALK and mouse_drag_look:
-			var d := event.position - mouse_last
+			var d: Vector2 = event.position - mouse_last
 			mouse_last = event.position
 			cam_yaw -= d.x * 0.005 * sens
 			cam_pitch = clampf(cam_pitch - d.y * 0.004 * sens, -1.18, 1.18)
@@ -499,7 +499,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			if mouse_drag_peel:
 				peel_ctrl.peel_at_screen(cam, event.position, boost_timer > 0.0)
 			elif mouse_drag_rot:
-				var d := event.position - mouse_last
+				var d: Vector2 = event.position - mouse_last
 				mouse_last = event.position
 				peel_ctrl.rotate_potato(d.x, d.y)
 	elif event is InputEventKey and event.pressed and not event.echo:
